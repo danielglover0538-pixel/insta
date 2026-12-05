@@ -24,6 +24,10 @@ export const metadata: Metadata = {
 
   applicationName: "InstaDown",
 
+  verification: {
+    google: "io3KE8Ti1JUqsKxXXz6dysqmmLmfxaH2eWH17vgMX3Q",
+  },
+
   keywords: [
     "Instagram video downloader",
     "Instagram Reel downloader",
