@@ -406,7 +406,7 @@ export default function Home() {
         InstaDown is an independent service and is not affiliated with Instagram or Meta.
       </p>
       <p className="mt-2">
-        © {new Date().getFullYear()} InstaDown. All rights reserved.
+        © 2026 InstaDown. All rights reserved.
       </p>
     </div>
 

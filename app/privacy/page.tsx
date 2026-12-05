@@ -145,7 +145,7 @@ export default function PrivacyPage() {
         </section>
 
         <div className="mt-16 border-t border-white/10 pt-8 text-sm text-gray-500">
-          © {new Date().getFullYear()} InstaDown. All rights reserved.
+          © 2026 InstaDown. All rights reserved.
         </div>
 
       </div>
