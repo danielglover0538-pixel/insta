@@ -45,29 +45,48 @@ export async function POST(request: NextRequest) {
       );
     }
 
-    const postUrl = new URL(rawUrl.trim());
+    let postUrl: URL;
 
-    const allowedHosts = [
-      "instagram.com",
-      "www.instagram.com",
-      "m.instagram.com",
-    ];
+try {
+  const cleanedUrl = rawUrl.trim();
+  const normalizedUrl = cleanedUrl.startsWith("http://") ||
+    cleanedUrl.startsWith("https://")
+      ? cleanedUrl
+      : `https://${cleanedUrl}`;
 
-    if (!allowedHosts.includes(postUrl.hostname)) {
-      return NextResponse.json(
-        { success: false, message: "Only Instagram links are supported." },
-        { status: 400 }
-      );
-    }
+  postUrl = new URL(normalizedUrl);
+} catch {
+  console.error("Invalid submitted Instagram URL:", rawUrl);
 
-    const pattern = /^\/(p|reel|reels|tv)\/[A-Za-z0-9_-]+\/?$/;
+  return NextResponse.json(
+    { success: false, message: "Invalid Instagram URL." },
+    { status: 400 }
+  );
+}
+const allowedHosts = [
+  "instagram.com",
+  "www.instagram.com",
+  "m.instagram.com",
+];
 
-    if (!pattern.test(postUrl.pathname)) {
-      return NextResponse.json(
-        { success: false, message: "Invalid Instagram post or Reel URL." },
-        { status: 400 }
-      );
-    }
+if (!allowedHosts.includes(postUrl.hostname.toLowerCase())) {
+  return NextResponse.json(
+    { success: false, message: "Only Instagram links are supported." },
+    { status: 400 }
+  );
+}
+
+const pattern = /^\/(p|reel|reels|tv)\/[A-Za-z0-9_-]+\/?$/;
+
+if (!pattern.test(postUrl.pathname)) {
+  return NextResponse.json(
+    { success: false, message: "Unsupported Instagram link format." },
+    { status: 400 }
+  );
+}
+
+postUrl.search = "";
+postUrl.hash = "";
 
     const upstream = await fetch(
       "https://api.easydown.org/api/v1/platforms/instagram/parse",
@@ -84,6 +103,7 @@ export async function POST(request: NextRequest) {
     );
 
     const result = await upstream.json();
+    console.log("EasyDown response:", JSON.stringify(result, null, 2));
 
     if (!upstream.ok || result.status !== 200) {
       return NextResponse.json(
