@@ -83,7 +83,7 @@ if (!allowedHosts.includes(postUrl.hostname.toLowerCase())) {
   );
 }
 
-const pattern = /^\/(p|reel|reels|tv)\/[A-Za-z0-9_-]+\/?$/;
+const pattern = /^\/(p|reel|reels|tv)\/[A-Za-z0-9_-]+\/?$/i;
 
 if (!pattern.test(postUrl.pathname)) {
   return NextResponse.json(
