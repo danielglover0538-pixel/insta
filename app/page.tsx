@@ -27,6 +27,7 @@ export default function Home() {
     setMessage("");
 
     try {
+      console.log("URL being submitted:", url);
       const response = await fetch("/api/validate", {
         method: "POST",
         headers: {

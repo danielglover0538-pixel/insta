@@ -36,7 +36,14 @@ export async function POST(request: NextRequest) {
     }
 
     const body = await request.json();
-    const rawUrl = body.url;
+const rawUrl = typeof body.url === "string" ? body.url.trim() : "";
+
+if (!rawUrl || !/^https?:\/\//i.test(rawUrl) && !rawUrl.includes("instagram.com")) {
+  return NextResponse.json(
+    { success: false, message: "Please paste a valid Instagram link." },
+    { status: 400 }
+  );
+}
 
     if (typeof rawUrl !== "string") {
       return NextResponse.json(
